@@ -19,9 +19,10 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 160, len(LINE)
+    assert "\n" not in LINE and LINE == LINE.strip(), "entry must be one clean line"
     out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
+    with open(out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(LINE + "\n")
     print(LINE)
 
